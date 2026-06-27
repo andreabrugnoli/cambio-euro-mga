@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101418">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cambio">
+    <title>Cambio EUR USD MGA</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="converter" aria-labelledby="app-title">
+        <header class="topbar">
+          <div>
+            <h1 id="app-title">Cambio</h1>
+            <p id="rate-status">Tassi non aggiornati</p>
+          </div>
+          <button class="icon-button" id="swap-button" type="button" aria-label="Inverti valute" title="Inverti valute">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7h11l-3-3m3 3-3 3M17 17H6l3 3m-3-3 3-3"></path>
+            </svg>
+          </button>
+        </header>
+
+        <div class="amount-card">
+          <label for="amount">Importo</label>
+          <input id="amount" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="amount-help">
+          <p id="amount-help">Usa punto o virgola per i decimali.</p>
+        </div>
+
+        <div class="currency-grid" aria-label="Valute di conversione">
+          <label>
+            <span>Da</span>
+            <select id="from-currency">
+              <option value="EUR">Euro</option>
+              <option value="USD">Dollaro USA</option>
+              <option value="MGA">Ariary malgascio</option>
+            </select>
+          </label>
+          <label>
+            <span>A</span>
+            <select id="to-currency">
+              <option value="MGA">Ariary malgascio</option>
+              <option value="EUR">Euro</option>
+              <option value="USD">Dollaro USA</option>
+            </select>
+          </label>
+        </div>
+
+        <output class="result" id="result" for="amount from-currency to-currency">
+          <span>Risultato</span>
+          <strong>--</strong>
+        </output>
+
+        <section class="rates" aria-labelledby="rates-title">
+          <div class="section-head">
+            <h2 id="rates-title">Tassi</h2>
+            <div class="button-row">
+              <button id="update-rates" class="secondary-button" type="button">Aggiorna online</button>
+              <button id="save-rates" type="button">Salva</button>
+            </div>
+          </div>
+          <label>
+            <span>1 EUR in USD</span>
+            <input id="eur-usd-rate" inputmode="decimal" autocomplete="off" placeholder="es. 1,08">
+          </label>
+          <label>
+            <span>1 EUR in MGA</span>
+            <input id="eur-mga-rate" inputmode="decimal" autocomplete="off" placeholder="es. 5000">
+          </label>
+          <p id="save-feedback" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
